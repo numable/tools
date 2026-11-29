@@ -62,7 +62,7 @@ tools that read public APIs, the user's own credentials, or nothing at all are m
 | [To-do](tools/todo) · 待办 | `todo` | 18 | offline · 不联网 | — |
 | [YouTube Stats](tools/tubewatch) · YouTube 频道数据 | `tubewatch` | 71 | your own key · 用户自带凭证 | `www.youtube.com` `www.googleapis.com` |
 | [V2EX](tools/v2ex) · V2EX | `v2ex` | 12 | public API · 公开接口 | `www.v2ex.com` |
-| [Weather](tools/weather) · 天气 | `weather` | 84 | public API · 公开接口 | `api.open-meteo.com` `air-quality-api.open-meteo.com` `geocoding-api.open-meteo.com` `nominatim.openstreetmap.org` |
+| [Weather](tools/weather) · 天气 | `weather` | 85 | public API · 公开接口 | `api.open-meteo.com` `air-quality-api.open-meteo.com` `geocoding-api.open-meteo.com` `nominatim.openstreetmap.org` |
 <!-- tools:end -->
 
 ## 从这里起步写自己的工具

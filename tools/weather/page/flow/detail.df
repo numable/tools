@@ -50,17 +50,39 @@
       }
     },
     {
+      "_note": "wxenv.auto_city · 内置变量(xbundle-xapp docs/host-vars.md §9):参数是 auto 且宿主给了 @place(组件声明了 uses: [place])就用它的粗坐标与城市名;老宿主 / 没给位置时 @place.* 为空,照旧按 cnd 兜底。",
+      "op": "set",
+      "props": {
+        "key": "_plat",
+        "value": "$[findNotEmpty::(${@place.lat},none)]"
+      }
+    },
+    {
+      "op": "set",
+      "props": {
+        "key": "_plon",
+        "value": "$[findNotEmpty::(${@place.lon},none)]"
+      }
+    },
+    {
+      "op": "set",
+      "props": {
+        "key": "_hp",
+        "value": "$[if::(eq::(${_auto},1),if::(eq::(${_plat},none),0,if::(eq::(${_plon},none),0,1)),0)]"
+      }
+    },
+    {
       "op": "set",
       "props": {
         "key": "lat",
-        "value": "$[if::(eq::(${_auto},1),if::(eq::(${cnd},1),31.2222,40.7128),${_latIn})]"
+        "value": "$[if::(eq::(${_hp},1),${_plat},if::(eq::(${_auto},1),if::(eq::(${cnd},1),31.2222,40.7128),${_latIn}))]"
       }
     },
     {
       "op": "set",
       "props": {
         "key": "lon",
-        "value": "$[if::(eq::(${_auto},1),if::(eq::(${cnd},1),121.4581,-74.0060),${_lonIn})]"
+        "value": "$[if::(eq::(${_hp},1),${_plon},if::(eq::(${_auto},1),if::(eq::(${cnd},1),121.4581,-74.0060),${_lonIn}))]"
       }
     },
     {
@@ -68,7 +90,7 @@
       "op": "set",
       "props": {
         "key": "_cityIn",
-        "value": "$[if::(eq::(${_auto},1),if::(eq::(${cnd},1),findNotEmpty::(${@i18n.autoCn},Shanghai),findNotEmpty::(${@i18n.autoUs},New York)),${_cityRaw})]"
+        "value": "$[if::(eq::(${_hp},1),findNotEmpty::(${@place.city},if::(eq::(${_auto},1),if::(eq::(${cnd},1),findNotEmpty::(${@i18n.autoCn},Shanghai),findNotEmpty::(${@i18n.autoUs},New York)),${_cityRaw})),if::(eq::(${_auto},1),if::(eq::(${cnd},1),findNotEmpty::(${@i18n.autoCn},Shanghai),findNotEmpty::(${@i18n.autoUs},New York)),${_cityRaw}))]"
       }
     },
     {
